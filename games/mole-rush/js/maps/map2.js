@@ -1,10 +1,10 @@
 /* Mole Rush — Map 2, and the shared input/checking lifecycle for Maps 2–4.
    The track, equation, cancellation and worked math belong to setup-view.js. */
 
-import { el, clear, announce } from '../dom.js?v=20261116T0406';
-import { labelNode, labelText, stepKind } from '../bank.js?v=20261116T0406';
-import { formatStepValue, formatSig, formulaText } from '../chem.js?v=20261116T0406';
-import { problemHeader, buildTrack, revealNumbers, workedSolution, playCancel } from './setup-view.js?v=20261116T0406';
+import { el, clear, announce } from '../dom.js?v=20261211T1234';
+import { labelNode, labelText, stepKind } from '../bank.js?v=20261211T1234';
+import { formatStepValue, formatSig, formulaText } from '../chem.js?v=20261211T1234';
+import { problemHeader, buildTrack, revealNumbers, workedSolution, playCancel } from './setup-view.js?v=20261211T1234';
 
 export const kind = 'setup';
 

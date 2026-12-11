@@ -9,9 +9,9 @@
     -> { destroy(), focus(), check(), solve(), answerWrong(), state() }
 */
 
-import { el, clear, announce } from '../dom.js?v=20261116T0406';
-import { formulaNode } from '../bank.js?v=20261116T0406';
-import { checkBalance, formulaText } from '../chem.js?v=20261116T0406';
+import { el, clear, announce } from '../dom.js?v=20261211T1234';
+import { formulaNode } from '../bank.js?v=20261211T1234';
+import { checkBalance, formulaText } from '../chem.js?v=20261211T1234';
 
 export const kind = 'balance';
 

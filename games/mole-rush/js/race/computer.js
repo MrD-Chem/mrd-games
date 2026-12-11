@@ -1,11 +1,11 @@
 /* Offline race controller. The ordinary map session owns every question/answer. */
-import { el, clear } from '../dom.js?v=20261116T0406';
-import { MAPS } from '../maps/index.js?v=20261116T0406';
-import { MAP_RULES } from '../session.js?v=20261116T0406';
-import { randomCode, normalizeCode, deriveSeed } from '../rng.js?v=20261116T0406';
-import { createRace } from './track.js?v=20261116T0406';
-import { createCpu, CPU_DIFFICULTIES } from './cpu.js?v=20261116T0406';
-import { countdownFor } from './countdown.js?v=20261116T0406';
+import { el, clear } from '../dom.js?v=20261211T1234';
+import { MAPS } from '../maps/index.js?v=20261211T1234';
+import { MAP_RULES } from '../session.js?v=20261211T1234';
+import { randomCode, normalizeCode, deriveSeed } from '../rng.js?v=20261211T1234';
+import { createRace } from './track.js?v=20261211T1234';
+import { createCpu, CPU_DIFFICULTIES } from './cpu.js?v=20261211T1234';
+import { countdownFor } from './countdown.js?v=20261211T1234';
 
 const PLAYER = 'you';
 const COLORS = ['#6ee7cf', '#fcd779', '#c4b5fd', '#fda4af'];

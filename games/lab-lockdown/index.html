@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Lab Lockdown: Escape Room — Mr. D Chemistry</title>
+  <meta name="description" content="Lab Lockdown: a chemistry escape room for the Semester 1 final. Solve six lab stations, one per unit, to find the door code.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261211T1234">
+  <link rel="stylesheet" href="style.css?v=20261211T1234">
+  <script src="data.js?v=20261211T1234" defer></script>
+  <script src="game.js?v=20261211T1234" defer></script>
+</head>
+<body class="ll-page">
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="header-link" href="../../finals-review/">← Finals Review</a>
+      <span class="brand brand--small">
+        <img class="brand-mark" src="../../assets/favicon.svg" alt="" width="28" height="28">
+        <span>Mr. D Chemistry</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap ll-main" id="main">
+    <noscript><p class="ll-noscript">This game needs JavaScript. Please turn it on.</p></noscript>
+
+    <!-- ============ Start screen ============ -->
+    <section id="ll-start" class="ll-start" aria-labelledby="ll-title" hidden>
+      <p class="eyebrow">Finals Review · Escape room</p>
+      <h1 id="ll-title" class="ll-title" tabindex="-1">Lab Lockdown</h1>
+      <p class="lead ll-lead" id="ll-intro"></p>
+      <div class="ll-start-grid">
+        <div class="panel ll-how">
+          <h2 class="ll-h2">How it works</h2>
+          <ol class="ll-how-list" id="ll-how"></ol>
+          <p class="ll-small" id="ll-star-rule"></p>
+        </div>
+        <div class="panel ll-go">
+          <p class="ll-resume" id="ll-resume" hidden></p>
+          <div class="ll-go-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="ll-continue" hidden>Continue the escape</button>
+            <button type="button" class="btn btn-primary btn-lg" id="ll-new">Start the escape</button>
+          </div>
+          <p class="ll-small" id="ll-best" hidden></p>
+          <p class="ll-small">About 30–45 minutes. Your progress saves after every puzzle, on this device only.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Lab (play) screen ============ -->
+    <section id="ll-play" class="ll-play" aria-labelledby="ll-play-title" hidden>
+      <h1 class="sr-only" id="ll-play-title" tabindex="-1">The locked lab</h1>
+      <div class="ll-hud panel" role="group" aria-label="Status">
+        <div class="ll-hud-item"><span class="ll-hud-label">Time</span><span class="ll-hud-value" id="ll-hud-time">0:00</span></div>
+        <div class="ll-hud-item"><span class="ll-hud-label">Penalty</span><span class="ll-hud-value ll-pen" id="ll-hud-pen">+0:00</span></div>
+        <div class="ll-hud-item"><span class="ll-hud-label">Stations</span><span class="ll-hud-value" id="ll-hud-st">0/6</span></div>
+        <div class="ll-hud-item"><span class="ll-hud-label">Locks</span><span class="ll-hud-value" id="ll-hud-locks">0/7</span></div>
+        <div class="ll-hud-item"><span class="ll-hud-label">Hints</span><span class="ll-hud-value" id="ll-hud-hints">0</span></div>
+        <button type="button" class="btn btn-ghost btn-sm ll-menu" id="ll-menu">Pause</button>
+      </div>
+
+      <div class="ll-scene-wrap">
+        <div class="ll-scene" id="ll-scene">
+          <svg class="ll-svg" viewBox="0 0 1200 675" role="img" aria-labelledby="ll-scene-desc" focusable="false">
+            <title id="ll-scene-desc">A dark chemistry lab at night: a density bench, a safe, a glass reaction cabinet with two padlocks, a spectroscope, a periodic table poster, a fume hood and a locked exit door with a keypad.</title>
+            <defs>
+              <linearGradient id="ll-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1526"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient>
+              <linearGradient id="ll-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a2b"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+              <linearGradient id="ll-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+              <linearGradient id="ll-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+              <linearGradient id="ll-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99f6e4" stop-opacity="0.16"/><stop offset="1" stop-color="#99f6e4" stop-opacity="0.04"/></linearGradient>
+              <linearGradient id="ll-door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f2a3d"/><stop offset="1" stop-color="#151d2c"/></linearGradient>
+              <linearGradient id="ll-rainbow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ef4444"/><stop offset="0.2" stop-color="#f97316"/><stop offset="0.4" stop-color="#facc15"/>
+                <stop offset="0.6" stop-color="#22c55e"/><stop offset="0.8" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <radialGradient id="ll-glow-teal" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.38"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ll-glow-green" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#34d399" stop-opacity="0.6"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ll-glow-red" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fb7185" stop-opacity="0.55"/><stop offset="1" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ll-glow-moon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e0e7ff" stop-opacity="0.35"/><stop offset="1" stop-color="#e0e7ff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ll-glow-hood" cx="0.5" cy="0.6" r="0.6"><stop offset="0" stop-color="#4ade80" stop-opacity="0.45"/><stop offset="1" stop-color="#4ade80" stop-opacity="0.04"/></radialGradient>
+              <path id="ll-padlock" d="M-9 -2v-6a9 9 0 0 1 18 0v6" fill="none" stroke-width="4"/>
+            </defs>
+
+            <!-- room -->
+            <rect width="1200" height="480" fill="url(#ll-wall)"/>
+            <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="2">
+              <path d="M0 120H1200M0 240H1200M0 360H1200"/>
+              <path d="M150 0V480M360 0V480M660 0V480M810 0V480"/>
+            </g>
+            <rect y="470" width="1200" height="205" fill="url(#ll-floor)"/>
+            <path d="M0 470H1200" stroke="#2dd4bf" stroke-opacity="0.25" stroke-width="3"/>
+            <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="2" fill="none">
+              <path d="M600 470L200 675M600 470L1000 675M600 470L-200 675M600 470L1400 675M0 540H1200M0 620H1200"/>
+            </g>
+
+            <!-- window with the moon -->
+            <g>
+              <ellipse cx="735" cy="95" rx="120" ry="90" fill="url(#ll-glow-moon)"/>
+              <rect x="680" y="40" width="110" height="110" rx="6" fill="#050a18" stroke="#334155" stroke-width="6"/>
+              <circle cx="752" cy="75" r="16" fill="#e0e7ff"/><circle cx="744" cy="70" r="15" fill="#050a18"/>
+              <circle cx="700" cy="120" r="1.6" fill="#cbd5e1"/><circle cx="722" cy="58" r="1.4" fill="#cbd5e1"/><circle cx="770" cy="130" r="1.6" fill="#cbd5e1"/>
+              <path d="M735 40V150M680 95H790" stroke="#334155" stroke-width="5"/>
+            </g>
+
+            <!-- Station 5: periodic table poster -->
+            <g id="ll-g-s5" class="ll-st">
+              <ellipse class="ll-halo" cx="190" cy="122" rx="190" ry="120"/>
+              <rect x="40" y="40" width="300" height="168" rx="8" fill="#0b1324" stroke="#475569" stroke-width="4"/>
+              <g id="ll-poster-grid"></g>
+              <rect class="ll-led" x="292" y="214" width="44" height="30" rx="6"/>
+              <text class="ll-led-text" id="ll-led-s5" x="314" y="236">?</text>
+              <g class="ll-badge" transform="translate(58 230)"><circle r="15"/><text y="6">5</text></g>
+            </g>
+
+            <!-- Station 1: density bench -->
+            <rect x="30" y="430" width="310" height="22" rx="4" fill="url(#ll-top)"/>
+            <rect x="40" y="452" width="290" height="110" fill="url(#ll-bench)"/>
+            <path d="M185 452V562" stroke="#0b1220" stroke-width="3"/>
+            <circle cx="170" cy="505" r="4" fill="#64748b"/><circle cx="200" cy="505" r="4" fill="#64748b"/>
+            <g id="ll-g-s1" class="ll-st">
+              <ellipse class="ll-halo" cx="185" cy="360" rx="175" ry="110"/>
+              <!-- density column -->
+              <rect x="68" y="262" width="52" height="166" rx="8" fill="url(#ll-glass)" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="72" y="300" width="44" height="22" fill="#e0f2fe" fill-opacity="0.55"/>
+              <rect x="72" y="322" width="44" height="20" fill="#facc15" fill-opacity="0.6"/>
+              <rect x="72" y="342" width="44" height="20" fill="#38bdf8" fill-opacity="0.55"/>
+              <rect x="72" y="362" width="44" height="20" fill="#4ade80" fill-opacity="0.6"/>
+              <rect x="72" y="382" width="44" height="20" fill="#fb923c" fill-opacity="0.7"/>
+              <rect x="72" y="402" width="44" height="22" rx="4" fill="#b45309" fill-opacity="0.85"/>
+              <circle cx="92" cy="352" r="6" fill="#f472b6"/>
+              <!-- balance -->
+              <rect x="170" y="408" width="130" height="22" rx="5" fill="#cbd5e1"/>
+              <rect x="182" y="413" width="46" height="12" rx="2" fill="#0f172a"/>
+              <text class="ll-scale-text" x="205" y="423">25.6</text>
+              <rect x="190" y="400" width="92" height="8" rx="3" fill="#94a3b8"/>
+              <path d="M226 400l10-22 10 22z" fill="#64748b"/>
+              <rect x="252" y="388" width="18" height="12" rx="3" fill="#a8a29e"/>
+              <rect class="ll-led" x="300" y="380" width="44" height="30" rx="6"/>
+              <text class="ll-led-text" id="ll-led-s1" x="322" y="402">?</text>
+              <g class="ll-badge" transform="translate(56 300)"><circle r="15"/><text y="6">1</text></g>
+            </g>
+
+            <!-- Station 3: reaction cabinet (two padlocks) -->
+            <g id="ll-g-s3" class="ll-st">
+              <ellipse class="ll-halo" cx="520" cy="210" rx="150" ry="170"/>
+              <rect x="400" y="60" width="240" height="300" rx="8" fill="#101a2c" stroke="#475569" stroke-width="5"/>
+              <rect x="412" y="72" width="104" height="276" rx="4" fill="url(#ll-glass)" stroke="#64748b" stroke-width="2"/>
+              <rect x="524" y="72" width="104" height="276" rx="4" fill="url(#ll-glass)" stroke="#64748b" stroke-width="2"/>
+              <path d="M412 165H628M412 262H628" stroke="#475569" stroke-width="4"/>
+              <!-- flasks -->
+              <path d="M431 126h10v14l14 20q2 3-2 3h-34q-4 0-2-3l14-20z" fill="#a78bfa" fill-opacity="0.7" stroke="#c4b5fd" stroke-width="2"/>
+              <rect x="470" y="118" width="16" height="45" rx="4" fill="#2dd4bf" fill-opacity="0.55" stroke="#99f6e4" stroke-width="2"/>
+              <circle cx="560" cy="145" r="17" fill="#fbbf24" fill-opacity="0.55" stroke="#fde68a" stroke-width="2"/>
+              <rect x="554" y="112" width="12" height="18" fill="#fde68a" fill-opacity="0.4"/>
+              <rect x="592" y="124" width="22" height="39" rx="3" fill="#fb7185" fill-opacity="0.55" stroke="#fecdd3" stroke-width="2"/>
+              <rect x="430" y="222" width="26" height="38" rx="3" fill="#38bdf8" fill-opacity="0.5" stroke="#bae6fd" stroke-width="2"/>
+              <path d="M478 258v-22l-12 22z" fill="#4ade80" fill-opacity="0.6"/>
+              <rect x="540" y="214" width="70" height="46" rx="4" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+              <path d="M548 250l12-18 10 10 14-20 16 28" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+              <!-- padlocks A and B -->
+              <g class="ll-padlock" id="ll-lock-L3a" transform="translate(500 300)">
+                <use href="#ll-padlock" class="ll-shackle"/>
+                <rect x="-14" y="-3" width="28" height="24" rx="4" class="ll-lockbody"/>
+                <text y="15" class="ll-lock-letter">A</text>
+              </g>
+              <g class="ll-padlock" id="ll-lock-L3b" transform="translate(540 300)">
+                <use href="#ll-padlock" class="ll-shackle"/>
+                <rect x="-14" y="-3" width="28" height="24" rx="4" class="ll-lockbody"/>
+                <text y="15" class="ll-lock-letter">B</text>
+              </g>
+              <rect class="ll-led" x="584" y="318" width="44" height="30" rx="6"/>
+              <text class="ll-led-text" id="ll-led-s3" x="606" y="340">?</text>
+              <g class="ll-badge" transform="translate(418 80)"><circle r="15"/><text y="6">3</text></g>
+            </g>
+
+            <!-- Station 2: mole safe -->
+            <g id="ll-g-s2" class="ll-st">
+              <ellipse class="ll-halo" cx="450" cy="540" rx="110" ry="100"/>
+              <rect x="380" y="448" width="140" height="172" rx="10" fill="#1f2937" stroke="#64748b" stroke-width="5"/>
+              <rect x="394" y="462" width="112" height="144" rx="6" fill="#111827" stroke="#374151" stroke-width="3"/>
+              <circle cx="450" cy="520" r="30" fill="#0b1220" stroke="#94a3b8" stroke-width="5"/>
+              <circle cx="450" cy="520" r="5" fill="#94a3b8"/>
+              <g stroke="#cbd5e1" stroke-width="3" stroke-linecap="round">
+                <path d="M450 494v7M476 520h-7M450 546v-7M424 520h7"/>
+              </g>
+              <path class="ll-dial" d="M450 520l14-14" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+              <rect x="430" y="568" width="40" height="10" rx="5" fill="#94a3b8"/>
+              <text class="ll-safe-text" x="450" y="600">6.02 × 10²³</text>
+              <rect x="388" y="620" width="18" height="10" fill="#0b1220"/><rect x="494" y="620" width="18" height="10" fill="#0b1220"/>
+              <rect class="ll-led" x="500" y="455" width="44" height="30" rx="6"/>
+              <text class="ll-led-text" id="ll-led-s2" x="522" y="477">?</text>
+              <g class="ll-badge" transform="translate(394 462)"><circle r="15"/><text y="6">2</text></g>
+            </g>
+
+            <!-- Station 4: spectroscope on the middle bench -->
+            <rect x="560" y="450" width="250" height="20" rx="4" fill="url(#ll-top)"/>
+            <rect x="570" y="470" width="230" height="110" fill="url(#ll-bench)"/>
+            <path d="M685 470V580" stroke="#0b1220" stroke-width="3"/>
+            <g id="ll-g-s4" class="ll-st">
+              <ellipse class="ll-halo" cx="685" cy="410" rx="130" ry="80"/>
+              <rect x="586" y="404" width="70" height="20" rx="8" fill="#475569" stroke="#94a3b8" stroke-width="2" transform="rotate(-8 620 414)"/>
+              <path d="M612 424v26M600 450h30" stroke="#94a3b8" stroke-width="5"/>
+              <circle cx="590" cy="418" r="10" fill="#fef08a"/>
+              <path d="M660 432l20-38 20 38z" fill="#cbd5e1" fill-opacity="0.35" stroke="#e2e8f0" stroke-width="2"/>
+              <path d="M690 412L770 384V442Z" fill="url(#ll-rainbow)" fill-opacity="0.55"/>
+              <rect x="770" y="378" width="30" height="70" rx="3" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+              <g stroke-width="3"><path d="M778 384v58" stroke="#8b5cf6"/><path d="M784 384v58" stroke="#3b82f6"/><path d="M789 384v58" stroke="#22d3ee"/><path d="M795 384v58" stroke="#ef4444"/></g>
+              <rect class="ll-led" x="716" y="452" width="44" height="30" rx="6" transform="translate(0 -96)"/>
+              <text class="ll-led-text" id="ll-led-s4" x="738" y="378">?</text>
+              <g class="ll-badge" transform="translate(586 380)"><circle r="15"/><text y="6">4</text></g>
+            </g>
+
+            <!-- Station 6: fume hood -->
+            <g id="ll-g-s6" class="ll-st">
+              <ellipse class="ll-halo" cx="905" cy="300" rx="120" ry="210"/>
+              <rect x="820" y="104" width="170" height="398" rx="8" fill="#172236" stroke="#64748b" stroke-width="5"/>
+              <rect x="832" y="120" width="146" height="40" rx="4" fill="#0f172a"/>
+              <path d="M846 140h40" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="950" cy="140" r="7" class="ll-hood-light"/>
+              <rect x="836" y="176" width="138" height="200" rx="4" fill="url(#ll-glow-hood)" stroke="#94a3b8" stroke-width="3"/>
+              <path d="M836 240H974" stroke="#94a3b8" stroke-width="3"/>
+              <path d="M886 320h12v18l20 30q2 4-3 4h-46q-5 0-3-4l20-30z" fill="#4ade80" fill-opacity="0.55" stroke="#bbf7d0" stroke-width="2"/>
+              <g class="ll-bubbles" fill="#bbf7d0"><circle cx="894" cy="312" r="4"/><circle cx="902" cy="296" r="3"/><circle cx="890" cy="280" r="2.5"/></g>
+              <rect x="826" y="376" width="158" height="18" fill="#334155"/>
+              <rect x="832" y="394" width="146" height="100" fill="url(#ll-bench)"/>
+              <rect class="ll-led" x="930" y="400" width="44" height="30" rx="6"/>
+              <text class="ll-led-text" id="ll-led-s6" x="952" y="422">?</text>
+              <g class="ll-badge" transform="translate(838 192)"><circle r="15"/><text y="6">6</text></g>
+            </g>
+
+            <!-- Exit door with keypad -->
+            <g id="ll-g-door" class="ll-st ll-door">
+              <ellipse class="ll-halo ll-halo-door" cx="1080" cy="80" rx="80" ry="40"/>
+              <rect x="1040" y="64" width="80" height="30" rx="5" class="ll-exit-sign"/>
+              <text class="ll-exit-text" x="1080" y="85">EXIT</text>
+              <rect x="1010" y="104" width="150" height="500" rx="4" fill="#0b1220" stroke="#475569" stroke-width="6"/>
+              <rect x="1020" y="114" width="130" height="486" fill="url(#ll-door)"/>
+              <rect x="1040" y="140" width="90" height="120" rx="4" fill="#0b1220" stroke="#334155" stroke-width="3"/>
+              <path d="M1040 200h90M1085 140v120" stroke="#334155" stroke-width="2"/>
+              <rect x="1030" y="360" width="34" height="12" rx="6" fill="#94a3b8"/>
+              <g transform="translate(1104 320)">
+                <rect x="-22" y="-14" width="44" height="86" rx="6" fill="#111827" stroke="#64748b" stroke-width="2"/>
+                <rect x="-16" y="-8" width="32" height="12" rx="2" class="ll-keypad-screen"/>
+                <g fill="#475569">
+                  <rect x="-15" y="10" width="8" height="8" rx="2"/><rect x="-4" y="10" width="8" height="8" rx="2"/><rect x="7" y="10" width="8" height="8" rx="2"/>
+                  <rect x="-15" y="22" width="8" height="8" rx="2"/><rect x="-4" y="22" width="8" height="8" rx="2"/><rect x="7" y="22" width="8" height="8" rx="2"/>
+                  <rect x="-15" y="34" width="8" height="8" rx="2"/><rect x="-4" y="34" width="8" height="8" rx="2"/><rect x="7" y="34" width="8" height="8" rx="2"/>
+                  <rect x="-4" y="46" width="8" height="8" rx="2"/>
+                </g>
+              </g>
+              <circle class="ll-alarm" cx="1180" cy="110" r="9"/>
+              <ellipse class="ll-alarm-glow" cx="1180" cy="110" rx="40" ry="40"/>
+            </g>
+          </svg>
+
+          <!-- tap targets laid over the drawing (mouse/touch; keyboard users use the station list below) -->
+          <button type="button" class="ll-hot ll-hot-s1" data-station="s1" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-s2" data-station="s2" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-s3" data-station="s3" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-s4" data-station="s4" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-s5" data-station="s5" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-s6" data-station="s6" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="ll-hot ll-hot-door" data-station="door" tabindex="-1" aria-hidden="true"></button>
+        </div>
+      </div>
+
+      <h2 class="ll-h2">Stations</h2>
+      <ul class="ll-stations" id="ll-stations"></ul>
+      <p class="ll-status" id="ll-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ Escape (end) screen ============ -->
+    <section id="ll-end" class="ll-end" aria-labelledby="ll-end-title" hidden>
+      <div class="panel ll-endcard">
+        <p class="eyebrow">The door swings open</p>
+        <h1 class="ll-title" id="ll-end-title" tabindex="-1">You escaped!</h1>
+        <p class="ll-end-stars" id="ll-end-stars" role="img"></p>
+        <dl class="ll-end-stats">
+          <div><dt>Clock</dt><dd id="ll-end-clock"></dd></div>
+          <div><dt>Penalties</dt><dd id="ll-end-pen"></dd></div>
+          <div><dt>Final time</dt><dd id="ll-end-final"></dd></div>
+          <div><dt>Hints / solutions</dt><dd id="ll-end-help"></dd></div>
+        </dl>
+        <p class="ll-newbest" id="ll-end-best" hidden>New best time!</p>
+        <p class="ll-small" id="ll-end-rule"></p>
+      </div>
+      <div class="panel ll-review">
+        <h2 class="ll-h2">What to review before the final</h2>
+        <p class="ll-small">Built from the puzzles where you used a hint, needed the solution, or missed 2 or more times.</p>
+        <div id="ll-review-list"></div>
+      </div>
+      <div class="ll-end-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="ll-again">Play again (new numbers)</button>
+        <a class="btn btn-ghost btn-lg" href="../../finals-review/">Back to Finals Review</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Puzzle / door dialog ============ -->
+  <dialog class="ll-dlg" id="ll-dlg" aria-labelledby="ll-dlg-title">
+    <div class="ll-dlg-inner" id="ll-dlg-inner">
+      <div class="ll-dlg-head">
+        <div>
+          <p class="ll-dlg-kicker" id="ll-dlg-kicker"></p>
+          <h2 class="ll-dlg-title" id="ll-dlg-title" tabindex="-1"></h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm ll-back" id="ll-back">← Back to lab</button>
+      </div>
+      <ol class="ll-pips" id="ll-pips" aria-hidden="true"></ol>
+      <div class="ll-dlg-body" id="ll-dlg-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"><div class="wrap"><p>No accounts. No tracking. Progress stays on this device.</p></div></footer>
+</body>
+</html>

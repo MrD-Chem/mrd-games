@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="fs-title">
+  <title id="fs-title">A chemistry quiz board above three glowing team podiums</title>
+  <defs>
+    <linearGradient id="fs-bg" x2="0" y2="1"><stop stop-color="#242348"/><stop offset="1" stop-color="#090e20"/></linearGradient>
+    <linearGradient id="fs-tile" x2="1" y2="1"><stop stop-color="#394e80"/><stop offset="1" stop-color="#33275b"/></linearGradient>
+    <radialGradient id="fs-glow"><stop stop-color="#a78bfa" stop-opacity=".3"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+    <rect id="fs-cell" width="34" height="21" rx="4"/>
+    <path id="fs-spark" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2z"/>
+  </defs>
+  <rect width="320" height="180" fill="url(#fs-bg)"/>
+  <ellipse cx="160" cy="75" rx="150" ry="90" fill="url(#fs-glow)"/>
+  <path d="M28 16 72 180M292 16 248 180" stroke="#a78bfa" stroke-width="24" opacity=".05"/>
+  <rect x="54" y="25" width="212" height="101" rx="11" fill="#10192f" stroke="#66729d" stroke-width="2"/>
+  <g fill="url(#fs-tile)" stroke="#7880ab" stroke-width=".7">
+    <use href="#fs-cell" x="66" y="36"/><use href="#fs-cell" x="105" y="36"/><use href="#fs-cell" x="144" y="36"/><use href="#fs-cell" x="183" y="36"/><use href="#fs-cell" x="222" y="36"/>
+    <use href="#fs-cell" x="66" y="63"/><use href="#fs-cell" x="105" y="63"/><use href="#fs-cell" x="144" y="63"/><use href="#fs-cell" x="183" y="63"/><use href="#fs-cell" x="222" y="63"/>
+    <use href="#fs-cell" x="66" y="90"/><use href="#fs-cell" x="105" y="90"/><use href="#fs-cell" x="144" y="90"/><use href="#fs-cell" x="183" y="90"/><use href="#fs-cell" x="222" y="90"/>
+  </g>
+  <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+    <path d="M79 46h8m31 0h8m31 0h8m31 0h8m31 0h8M79 73h8m31 0h8m70 0h8m31 0h8M79 100h8m31 0h8m31 0h8m31 0h8m31 0h8"/>
+  </g>
+  <g transform="translate(160 74) rotate(-9)">
+    <rect x="-24" y="-22" width="48" height="44" rx="8" fill="#fbbf24" stroke="#fff0b4" stroke-width="2"/>
+    <path d="M-5-12h10M-3-12v10l-9 14h24L3-2v-10" fill="none" stroke="#17203c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="m-7 7-3 4h20L7 7z" fill="#17203c"/><circle cx="0" cy="2" r="2" fill="#17203c"/>
+  </g>
+  <ellipse cx="160" cy="165" rx="107" ry="7" fill="#000" opacity=".3"/>
+  <g stroke-width="2">
+    <path d="M67 137h49v27H67z" fill="#1c3046" stroke="#2dd4bf"/><path d="M133 126h54v38h-54z" fill="#34304e" stroke="#fbbf24"/><path d="M204 137h49v27h-49z" fill="#282845" stroke="#a78bfa"/>
+    <path d="M76 145h31m35-11h36m35 11h31" stroke="#dce6f7" stroke-linecap="round"/>
+    <circle cx="92" cy="156" r="3" fill="#2dd4bf"/><circle cx="160" cy="151" r="4" fill="#fbbf24"/><circle cx="228" cy="156" r="3" fill="#a78bfa"/>
+  </g>
+  <g fill="#fde68a"><use href="#fs-spark" transform="translate(29 51)"/><use href="#fs-spark" transform="translate(284 109) scale(.7)"/></g>
+  <g fill="#99f6e4"><circle cx="284" cy="38" r="2"/><circle cx="35" cy="121" r="2"/><circle cx="241" cy="14" r="1.5"/></g>
+</svg>

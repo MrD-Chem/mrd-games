@@ -9,8 +9,8 @@
   Everything is built with DOM APIs (el / rich), never innerHTML.
 */
 
-import { el, clear, rich } from './dom.js?v=20261116T0406';
-import { WORLDS } from './data.js?v=20261116T0406';
+import { el, clear, rich } from './dom.js?v=20261211T1234';
+import { WORLDS } from './data.js?v=20261211T1234';
 
 const ART = {
   scale: 'art/great-scale.svg',

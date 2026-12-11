@@ -248,5 +248,42 @@ window.SUBJECTS = [
         ]
       }
     ]
+  },
+  {
+    id: "finals-review",
+    title: "Finals Review",
+    blurb: "Review games for the Semester 1 chemistry final, covering all six units.",
+    path: "finals-review/",
+    icon: "🏁",
+    accent: "violet",
+    units: [
+      {
+        id: "semester-1-final",
+        title: "Semester 1 Final Exam",
+        blurb: "All six units: matter, the mole, chemical reactions, the atom, naming, and predicting products. Extra practice on moles and stoichiometry.",
+        games: [
+          {
+            id: "finals-showdown",
+            title: "Final Exam Showdown",
+            blurb: "A quiz-board game for the whole class: pick a category and point value, answer, and see the worked solution.",
+            path: "games/finals-showdown/",
+            cover: "assets/covers/finals-showdown.svg",
+            status: "ready",
+            icon: "🏆",
+            accent: "amber"
+          },
+          {
+            id: "lab-lockdown",
+            title: "Lab Lockdown: Escape Room",
+            blurb: "You're locked in the chem lab the night before the final. Solve a station for each unit to crack the door code.",
+            path: "games/lab-lockdown/",
+            cover: "assets/covers/lab-lockdown.svg",
+            status: "ready",
+            icon: "🔐",
+            accent: "violet"
+          }
+        ]
+      }
+    ]
   }
 ];

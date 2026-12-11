@@ -14,22 +14,24 @@ browser.
 
 ## How the site is organised
 
-One page, two tabs. The games page shows the tabs **Chemistry | Physical Science**,
+One page, three tabs. The games page shows the tabs **Chemistry | Physical Science | Finals Review**,
 and under them that subject's **units** (headings) and **games** (cards).
 
 ```
-Games page           tabs: Chemistry | Physical Science
+Games page           tabs: Chemistry | Physical Science | Finals Review
 ├── Chemistry tab
 │   ├── Unit: Atomic Structure       Particle Count Dash, Isotope Mixer
 │   └── Unit: Chemical Reactions     Balance Quest, Mole Rush
 └── Physical Science tab
     ├── Unit: Experimental Design    Experimental Design Variable Dash
     └── Unit: Graphing Data          Graph Lab
+└── Finals Review tab
+    └── Unit: Semester 1 Final Exam  Final Exam Showdown, Lab Lockdown: Escape Room
 ```
 
 - `index.html` is the games page. It remembers the last tab a student used (in that
   student's browser only).
-- `chemistry/` and `physical-science/` are older addresses that teachers have already
+- `chemistry/`, `physical-science/` and `finals-review/` are short addresses; the first two are older addresses that teachers have already
   shared. They show the **same page** with that tab pre-selected (the tab is chosen by
   `data-subject` on the page), so those links keep working.
 - Each **game card** is one big link: it has a cover picture, the title, a sentence, and

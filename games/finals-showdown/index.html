@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Final Exam Showdown — Mr. D Chemistry</title>
+  <meta name="description" content="A classroom chemistry showdown: two rounds, six units, team wagers and a final challenge. Play solo or with up to eight teams.">
+  <meta name="theme-color" content="#0c1023">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261211T1234">
+  <link rel="stylesheet" href="style.css?v=20261211T1234">
+  <script src="data.js?v=20261211T1234" defer></script>
+  <script src="game.js?v=20261211T1234" defer></script>
+</head>
+<body class="showdown-page">
+  <header class="site-header"><div class="wrap site-header-inner">
+    <a class="header-link" href="../../finals-review/">← Finals Review</a>
+    <span class="brand brand--small"><img class="brand-mark" src="../../assets/favicon.svg" width="28" height="28" alt=""><span>Mr. D Chemistry</span></span>
+  </div></header>
+  <main class="wrap showdown-main" id="main">
+    <noscript><p class="panel">This game needs JavaScript. Please turn it on to play.</p></noscript>
+    <p id="storage-note" class="notice" role="status" hidden></p>
+    <section id="setup" aria-labelledby="title">
+      <div class="setup-layout">
+        <div class="intro">
+          <p class="eyebrow">Semester 1 / Six units / One showdown</p>
+          <h1 id="title">Final Exam<br><span>Showdown</span><span class="title-dot">.</span></h1>
+          <p class="lead">Choose your category.<br>Make your case. Take the points.</p>
+          <div class="intro-tags"><span>2 rounds + a final</span><span>1–8 teams</span><span>122 clues</span></div>
+          <img class="setup-art" src="../../assets/covers/finals-showdown.svg" width="320" height="180" alt="A glowing chemistry quiz board and three team podiums">
+          <p class="muted">Play as a class or review on your own. Have a calculator, periodic table and scratch paper ready.</p>
+        </div>
+        <form id="setup-form" class="setup-panel panel">
+          <div class="section-heading"><h2>Set the stage</h2><span class="pill">Finals Review</span></div>
+          <div class="form-row"><label for="team-count">Teams</label><select id="team-count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+          <div id="team-names" class="team-names"></div>
+          <fieldset><legend>Clue board</legend><div class="board-options">
+            <label><input type="radio" name="board" value="A" checked><span>Board A</span></label>
+            <label><input type="radio" name="board" value="B"><span>Board B</span></label>
+            <label><input type="radio" name="board" value="Mixed"><span>Mixed</span></label>
+          </div><p class="muted small">Mixed chooses an A or B clue for each square.</p></fieldset>
+          <div class="options">
+            <label><input type="checkbox" id="timer-option" checked><span>30-second timer <small>No sound; keep solving after time runs out.</small></span></label>
+            <label><input type="checkbox" id="bonus-option" checked><span>Hidden bonus squares <small>1 in Round 1 · 2 in the Double Round</small></span></label>
+            <label><input type="checkbox" id="final-option" checked><span>Include the Final Question <small>One last wager and a multi-step challenge.</small></span></label>
+          </div>
+          <button class="primary wide" type="submit">Start the showdown <span aria-hidden="true">↗</span></button>
+          <button id="resume" class="wide" type="button" hidden>Resume game</button>
+          <p class="small muted" id="save-summary">Progress is saved on this device.</p>
+        </form>
+      </div>
+      <details class="instructions"><summary>How to play & keyboard controls</summary>
+        <p>Choose the team in control, then open any unused square. Discuss or write an answer before revealing it. The teacher awards points: correct adds the clue value; missed subtracts it. After a miss another team can try. “No one / Done” closes the clue. Solo play uses Correct / Missed.</p>
+        <p>A bonus square belongs only to the team in control. Wager from zero up to your score, or the round’s top value if that is higher. The wager replaces the printed value. In the final, each team may wager from zero up to its nonnegative score.</p>
+        <p>Arrow keys move across the board; Enter opens a square. Space or Enter reveals an answer. Number keys 1–8 select a scoring team; use its ✓ or ✗ button. Esc returns an unrevealed clue to the board. Tab reaches every control. Manual score corrections use 100-point steps.</p>
+        <p>The teacher can advance early; remaining clues will be skipped. All 30 used squares automatically offer the next stage. Worked solutions accept sensible rounding. Reference atomic masses are available during play.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden aria-labelledby="round-title">
+      <div class="play-top"><div><p class="eyebrow" id="board-label"></p><h1 id="round-title" tabindex="-1">Round 1</h1></div>
+        <div class="toolbar"><button type="button" id="reference-button">Reference</button><button type="button" id="pause-button">Save & setup</button><button type="button" id="advance-button" class="primary">Double Round →</button></div>
+      </div>
+      <div class="board-meta"><p id="board-progress" role="status"></p><span>Pick a square. Own the answer.</span></div>
+      <div class="board-scroll" role="region" aria-label="Question board; scroll sideways on small screens" tabindex="0"><div id="board" class="board" role="group" aria-label="Categories and point values"></div></div>
+      <div class="board-hint"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move · <kbd>Enter</kbd> choose</span><span id="control-hint"></span></div>
+      <button id="score-toggle" type="button" class="score-toggle" aria-expanded="true" aria-controls="scoreboard">Hide team scores</button>
+      <div id="scoreboard" class="scoreboard" role="group" aria-label="Team scoreboard"></div>
+    </section>
+
+    <section id="results" class="results panel" hidden aria-labelledby="results-title">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <p class="eyebrow">The final scores are in</p><h1 id="results-title" tabindex="-1"></h1>
+      <p id="results-detail" class="lead"></p><ol id="ranking" class="ranking"></ol>
+      <p id="results-recap" class="muted"></p>
+      <div class="actions"><button id="play-again" type="button" class="primary">Play again</button><button id="new-game" type="button">New game</button></div>
+    </section>
+    <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>No accounts. No tracking. Progress stays on this device.</p></div></footer>
+  <dialog id="stage" aria-labelledby="stage-title"><div id="stage-content"></div></dialog>
+  <dialog id="utility" aria-labelledby="utility-title"><div id="utility-content"></div></dialog>
+</body>
+</html>
